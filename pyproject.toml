@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sahel-crop-recommender"
+version = "0.1.0"
+description = "Crop suitability ranking for dryland farming areas of the Sahel"
+requires-python = ">=3.10"
+dependencies = ["numpy", "pandas", "pyarrow", "lightgbm"]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+sahel-recommend = "sahel_crop_recommender.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
