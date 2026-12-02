@@ -238,3 +238,5 @@ llm_cache/
 data/raw/
 
 *.db
+
+models/
