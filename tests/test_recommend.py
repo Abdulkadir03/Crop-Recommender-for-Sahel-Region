@@ -68,3 +68,36 @@ def test_nutrition_included_when_database_present(lookup, models, flags, referen
     rec = Recommender(lookup, models, flags, reference, config, db_path=knowledge_db)
     pmil = next(r for r in rec.recommend(location=MARADI)["ranking"] if r["crop"] == "pmil")
     assert pmil["nutrition"]["status"] == "ok" and pmil["nutrition"]["nutrients"]["Iron"] is None
+
+
+def test_full_crop_names_and_glossary(recommender):
+    res = recommender.recommend(location=MARADI)
+    assert [r["crop_name"] for r in res["ranking"]] == ["Sorghum", "Pearl millet", "Cowpea", "Groundnut", "Maize"]
+    assert "Predicted share" in res["glossary"] and "Why here" in res["glossary"]
+    kano = recommender.recommend(location=KANO)
+    assert kano["also_well_suited_relative_to_typical"][0]["crop_name"] == "Cassava"
+
+
+def test_local_explanation_present_and_directional(recommender):
+    res = recommender.recommend(location=MARADI)       # 450 mm: below the fake baseline of 600 mm
+    maize = next(r for r in res["ranking"] if r["crop"] == "maiz")["local_explanation"]
+    assert maize["families"]["climate"]["effect"] == "lowers"
+    assert "Maize" in maize["summary"] and "annual rainfall (450 mm)" in maize["summary"]
+    sorg = next(r for r in res["ranking"] if r["crop"] == "sorg")["local_explanation"]
+    assert sorg["families"]["climate"]["effect"] == "raises"      # negative rainfall coefficient
+
+
+def test_explanation_can_be_switched_off_or_unsupported(recommender, lookup, models, flags, reference, config):
+    assert all(r["local_explanation"] is None
+               for r in recommender.recommend(location=MARADI, explain=False)["ranking"])
+    from conftest import NoContribModel
+    rec = Recommender(lookup, {c: NoContribModel(m) for c, m in models.items()}, flags, reference, config)
+    assert all(r["local_explanation"] is None for r in rec.recommend(location=MARADI)["ranking"])
+
+
+def test_text_output_has_names_explanations_and_legend(recommender):
+    from sahel_crop_recommender.report import format_text
+    t = format_text(recommender.recommend(location=MARADI))
+    assert "1. Sorghum (sorg), predicted share" in t and "Why here:" in t and "In general:" in t
+    assert "How to read this:" in t and "Predicted share:" in t
+    assert "How to read this:" not in format_text(recommender.recommend(location=MARADI), legend=False)

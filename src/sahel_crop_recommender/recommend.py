@@ -4,7 +4,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .config import (IN_GRID_CAVEAT, IN_GRID_KM, RAIN_TOTALS, RANKING_RULE, TOP_N, ModelConfig)
+from .config import (IN_GRID_CAVEAT, IN_GRID_KM, RAIN_TOTALS, RANKING_RULE, TOP_N, ModelConfig, crop_name)
+from .explain import local_explanation
+from .glossary import GLOSSARY
 from .flags import ecocrop_flags
 from .nutrition import nutrition_card
 from .overrides import apply_overrides
@@ -52,8 +54,17 @@ class Recommender:
         i = int(np.argmin(d))
         return i, float(np.sqrt(d[i]) * 111)
 
+    def _local(self, crop: str, feats: dict):
+        """Per-location explanation from LightGBM's exact SHAP contributions (None if unsupported)."""
+        X = pd.DataFrame([feats]).reindex(columns=self.env)
+        try:
+            contrib = np.asarray(self.models[crop].predict(X, pred_contrib=True))[0]
+        except (TypeError, ValueError):
+            return None
+        return local_explanation(crop_name(crop), feats, contrib, self.env, self.config.families)
+
     def recommend(self, location=None, features=None, overrides=None, water_access=False,
-                  top_n=TOP_N, min_share=None) -> dict:
+                  top_n=TOP_N, min_share=None, explain=True) -> dict:
         if features is None and location is None:
             raise ValueError("give a location (lon, lat) or a features dict")
         in_grid = False
@@ -78,11 +89,12 @@ class Recommender:
         kw = {} if min_share is None else {"min_share": min_share}
         listed, top_idx = top_crops(shares, self.crops, top_n, **kw)
 
-        ranking = [{"rank": r, "crop": c, "predicted_share": round(s, 3),
+        ranking = [{"rank": r, "crop": c, "crop_name": crop_name(c), "predicted_share": round(s, 3),
                     "flags": ecocrop_flags(feats, c, self.flags, water_access),
+                    "local_explanation": self._local(c, feats) if explain else None,
                     "reasons": shap_reasons(c, self.reference["shap"]),
                     "nutrition": nutrition_card(c, self.db_path)} for r, c, s in listed]
-        also = [{"crop": c, "times_typical_share": round(l, 1),
+        also = [{"crop": c, "crop_name": crop_name(c), "times_typical_share": round(l, 1),
                  "flags": ecocrop_flags(feats, c, self.flags, water_access)}
                 for c, l in also_well_suited(shares, self._mean_share, self.crops, top_idx,
                                              rare=self.config.rare)]
@@ -94,4 +106,5 @@ class Recommender:
             caveats.insert(0, IN_GRID_CAVEAT)
         return {"place": place, "in_training_grid": in_grid, "ranking_rule": RANKING_RULE,
                 "water_access": water_access, "overrides": dict(overrides or {}),
-                "ranking": ranking, "also_well_suited_relative_to_typical": also, "caveats": caveats}
+                "ranking": ranking, "also_well_suited_relative_to_typical": also, "caveats": caveats,
+            "glossary": GLOSSARY}

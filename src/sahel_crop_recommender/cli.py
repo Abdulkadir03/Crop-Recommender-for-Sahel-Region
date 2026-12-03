@@ -26,16 +26,19 @@ def main(argv=None) -> int:
     ap.add_argument("--water-access", action="store_true", help="irrigation or floodplain water is available (rice rule)")
     ap.add_argument("--top-n", type=int, default=5)
     ap.add_argument("--data-dir"); ap.add_argument("--artifacts-dir")
+    ap.add_argument("--no-legend", action="store_true", help="hide the 'How to read this' guide")
+    ap.add_argument("--no-explain", action="store_true", help="skip the per-location explanation")
     ap.add_argument("--json", action="store_true", help="print the full result as JSON")
     a = ap.parse_args(argv)
     try:
         rec = load_recommender(a.data_dir, a.artifacts_dir)
         res = rec.recommend(location=(a.lon, a.lat), overrides=dict(a.override) or None,
-                            water_access=a.water_access, top_n=a.top_n)
+                            water_access=a.water_access, top_n=a.top_n,
+                            explain=not a.no_explain)
     except (FileNotFoundError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
-    print(json.dumps(res, indent=1) if a.json else format_text(res))
+    print(json.dumps(res, indent=1) if a.json else format_text(res, legend=not a.no_legend))
     return 0
 
 

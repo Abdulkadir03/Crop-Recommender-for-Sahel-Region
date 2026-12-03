@@ -24,3 +24,10 @@ def test_caveat_for_weak_crops_only(reference):
 def test_families_sorted_and_note(reference):
     r = shap_reasons("maiz", reference["shap"])
     assert list(r["families_pct"])[0] == "climate" and "not causes" in r["note"]
+
+
+def test_general_summary_is_plain_english(reference):
+    t = shap_reasons("sorg", reference["shap"])["summary"]
+    assert t.startswith("Across the whole region, the Sorghum model relies mostly on climate (60%) and soil (25%).")
+    assert "places with higher sunshine (solar radiation) tend to have a higher share" in t
+    assert "elevation matters, but the effect is mixed" in t

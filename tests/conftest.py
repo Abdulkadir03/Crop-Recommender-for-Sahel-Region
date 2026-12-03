@@ -24,9 +24,22 @@ class FakeModel:
     def __init__(self, c0, c1):
         self.c0, self.c1 = c0, c1
 
-    def predict(self, X):
+    def predict(self, X, pred_contrib=False):
         rain = X["chirps_annual_mean"].to_numpy(float) / 1000
+        if pred_contrib:                      # only rainfall contributes; last column = baseline
+            out = np.zeros((len(X), len(X.columns) + 1))
+            out[:, list(X.columns).index("chirps_annual_mean")] = self.c1 * (rain - 0.6)
+            return out
         return np.clip(self.c0 + self.c1 * rain, 0, 1)
+
+
+class NoContribModel:
+    """A model type without contribution support: explanations must degrade to None, not crash."""
+    def __init__(self, inner):
+        self.inner = inner
+
+    def predict(self, X):
+        return self.inner.predict(X)
 
 
 def _cell(grid_id, lon, lat, adm0, labelled, rain):
@@ -43,7 +56,9 @@ def crops():
 
 @pytest.fixture
 def config():
-    return ModelConfig(crops=CROPS, env=ENV)
+    fam = {f: "climate" for f in ENV}
+    fam["phh2o_top"] = "soil"
+    return ModelConfig(crops=CROPS, env=ENV, families=fam)
 
 
 @pytest.fixture

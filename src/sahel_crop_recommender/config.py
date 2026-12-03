@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 # ---- ranking (decision 7) ----
@@ -46,6 +46,16 @@ KEY_NUTRIENTS = {"ENERC_kcal": "Energy", "PROTCNT": "Protein", "FAT": "Fat", "CH
 NOT_FOOD = frozenset({"cott", "sugc"})
 
 
+CROP_NAMES = {"sorg": "Sorghum", "pmil": "Pearl millet", "cowp": "Cowpea", "grou": "Groundnut",
+              "maiz": "Maize", "rice": "Rice", "cass": "Cassava", "cott": "Cotton", "yams": "Yams",
+              "sesa": "Sesame", "onio": "Onion", "soyb": "Soybean", "toma": "Tomato",
+              "bean": "Dry bean", "swpo": "Sweet potato", "sugc": "Sugarcane"}
+
+
+def crop_name(code: str) -> str:
+    return CROP_NAMES.get(code, code)
+
+
 def repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
@@ -64,6 +74,7 @@ def default_artifacts_dir() -> Path:
 class ModelConfig:
     crops: tuple
     env: tuple
+    families: dict = field(default_factory=dict)     # feature -> family (climate, soil, terrain, salinity)
 
     @property
     def rare(self) -> tuple:
@@ -74,4 +85,5 @@ def load_model_config(path) -> ModelConfig:
     cfg = json.load(open(path))
     g = cfg["groups"]
     env = g["climate"] + g["soil"] + g["terrain"] + g["salinity"]
-    return ModelConfig(crops=tuple(cfg["crops"]), env=tuple(env))
+    fam = {f: k for k in ("climate", "soil", "terrain", "salinity") for f in g[k]}
+    return ModelConfig(crops=tuple(cfg["crops"]), env=tuple(env), families=fam)

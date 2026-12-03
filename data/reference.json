@@ -1,0 +1,1275 @@
+{
+ "mean_share": {
+  "sorg": 0.19230295108826706,
+  "pmil": 0.18021340610665404,
+  "cowp": 0.10485815468252078,
+  "grou": 0.10349222408934784,
+  "maiz": 0.09414008245333436,
+  "rice": 0.058088445498304206,
+  "cass": 0.02423523494043822,
+  "cott": 0.033798818320873975,
+  "yams": 0.016789224374119425,
+  "sesa": 0.038845486414006127,
+  "onio": 0.01141301056441889,
+  "soyb": 0.005676535162647692,
+  "toma": 0.006486627778644525,
+  "bean": 0.01096898509743081,
+  "swpo": 0.005076948058529679,
+  "sugc": 0.0037179646594192386
+ },
+ "shap": {
+  "family_share": {
+   "sorg": {
+    "climate": 55.9,
+    "soil": 30.6,
+    "terrain": 11.7,
+    "salinity": 1.8
+   },
+   "pmil": {
+    "climate": 68.1,
+    "soil": 24.6,
+    "terrain": 4.2,
+    "salinity": 3.2
+   },
+   "cowp": {
+    "climate": 52.7,
+    "soil": 39.1,
+    "terrain": 6.2,
+    "salinity": 1.9
+   },
+   "grou": {
+    "climate": 57.0,
+    "soil": 27.9,
+    "terrain": 13.7,
+    "salinity": 1.4
+   },
+   "maiz": {
+    "climate": 77.1,
+    "soil": 15.5,
+    "terrain": 6.8,
+    "salinity": 0.7
+   },
+   "rice": {
+    "climate": 51.2,
+    "soil": 32.2,
+    "terrain": 13.6,
+    "salinity": 3.0
+   },
+   "cass": {
+    "climate": 50.0,
+    "soil": 43.7,
+    "terrain": 5.0,
+    "salinity": 1.3
+   },
+   "cott": {
+    "climate": 64.6,
+    "soil": 22.8,
+    "terrain": 10.7,
+    "salinity": 1.9
+   },
+   "yams": {
+    "climate": 58.1,
+    "soil": 33.6,
+    "terrain": 6.4,
+    "salinity": 1.8
+   },
+   "sesa": {
+    "climate": 59.7,
+    "soil": 29.3,
+    "terrain": 9.7,
+    "salinity": 1.3
+   },
+   "onio": {
+    "climate": 54.6,
+    "soil": 37.6,
+    "terrain": 5.4,
+    "salinity": 2.4
+   },
+   "soyb": {
+    "climate": 61.3,
+    "soil": 24.2,
+    "terrain": 12.9,
+    "salinity": 1.5
+   },
+   "toma": {
+    "climate": 59.0,
+    "soil": 31.2,
+    "terrain": 7.1,
+    "salinity": 2.8
+   },
+   "bean": {
+    "climate": 50.3,
+    "soil": 44.0,
+    "terrain": 4.2,
+    "salinity": 1.4
+   },
+   "swpo": {
+    "climate": 59.2,
+    "soil": 31.2,
+    "terrain": 5.9,
+    "salinity": 3.7
+   },
+   "sugc": {
+    "climate": 36.9,
+    "soil": 46.6,
+    "terrain": 8.8,
+    "salinity": 7.7
+   }
+  },
+  "top_features": {
+   "sorg": [
+    {
+     "rank": 1,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.0979,
+     "rho": 0.82
+    },
+    {
+     "rank": 2,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0934,
+     "rho": 0.63
+    },
+    {
+     "rank": 3,
+     "feature": "vpd_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0794,
+     "rho": 0.8
+    },
+    {
+     "rank": 4,
+     "feature": "tmax_hottest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0786,
+     "rho": 0.84
+    },
+    {
+     "rank": 5,
+     "feature": "phh2o_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0639,
+     "rho": -0.68
+    },
+    {
+     "rank": 6,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0609,
+     "rho": 0.75
+    },
+    {
+     "rank": 7,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0485,
+     "rho": 0.84
+    },
+    {
+     "rank": 8,
+     "feature": "chirps_trend_mm_per_yr",
+     "family": "climate",
+     "mean_abs_shap": 0.0481,
+     "rho": -0.82
+    },
+    {
+     "rank": 9,
+     "feature": "aet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0478,
+     "rho": 0.55
+    },
+    {
+     "rank": 10,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.0429,
+     "rho": 0.23
+    }
+   ],
+   "pmil": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.235,
+     "rho": 0.8
+    },
+    {
+     "rank": 2,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.2199,
+     "rho": -0.73
+    },
+    {
+     "rank": 3,
+     "feature": "chirps_annual_p10",
+     "family": "climate",
+     "mean_abs_shap": 0.1632,
+     "rho": -0.65
+    },
+    {
+     "rank": 4,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.1244,
+     "rho": 0.83
+    },
+    {
+     "rank": 5,
+     "feature": "tmax_hottest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0927,
+     "rho": -0.47
+    },
+    {
+     "rank": 6,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0817,
+     "rho": -0.74
+    },
+    {
+     "rank": 7,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0812,
+     "rho": -0.7
+    },
+    {
+     "rank": 8,
+     "feature": "phh2o_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0811,
+     "rho": -0.7
+    },
+    {
+     "rank": 9,
+     "feature": "phh2o_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0588,
+     "rho": -0.8
+    },
+    {
+     "rank": 10,
+     "feature": "temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0527,
+     "rho": 0.43
+    }
+   ],
+   "cowp": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.4755,
+     "rho": -0.88
+    },
+    {
+     "rank": 2,
+     "feature": "nitrogen_top",
+     "family": "soil",
+     "mean_abs_shap": 0.2321,
+     "rho": -0.89
+    },
+    {
+     "rank": 3,
+     "feature": "cec_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1333,
+     "rho": -0.85
+    },
+    {
+     "rank": 4,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1157,
+     "rho": -0.36
+    },
+    {
+     "rank": 5,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1148,
+     "rho": -0.81
+    },
+    {
+     "rank": 6,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1112,
+     "rho": -0.6
+    },
+    {
+     "rank": 7,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.1079,
+     "rho": 0.83
+    },
+    {
+     "rank": 8,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0888,
+     "rho": -0.88
+    },
+    {
+     "rank": 9,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0838,
+     "rho": -0.77
+    },
+    {
+     "rank": 10,
+     "feature": "cfvo_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0795,
+     "rho": 0.93
+    }
+   ],
+   "grou": [
+    {
+     "rank": 1,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1825,
+     "rho": 0.24
+    },
+    {
+     "rank": 2,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.1521,
+     "rho": 0.81
+    },
+    {
+     "rank": 3,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.095,
+     "rho": 0.74
+    },
+    {
+     "rank": 4,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0766,
+     "rho": -0.3
+    },
+    {
+     "rank": 5,
+     "feature": "aet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0754,
+     "rho": -0.18
+    },
+    {
+     "rank": 6,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0732,
+     "rho": -0.42
+    },
+    {
+     "rank": 7,
+     "feature": "tmax_hottest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0613,
+     "rho": 0.8
+    },
+    {
+     "rank": 8,
+     "feature": "soc_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0611,
+     "rho": 0.72
+    },
+    {
+     "rank": 9,
+     "feature": "pet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0592,
+     "rho": -0.25
+    },
+    {
+     "rank": 10,
+     "feature": "nitrogen_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0576,
+     "rho": 0.84
+    }
+   ],
+   "maiz": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2722,
+     "rho": -0.72
+    },
+    {
+     "rank": 2,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2596,
+     "rho": 0.71
+    },
+    {
+     "rank": 3,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.2116,
+     "rho": 0.79
+    },
+    {
+     "rank": 4,
+     "feature": "pet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.1482,
+     "rho": -0.87
+    },
+    {
+     "rank": 5,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.1101,
+     "rho": -0.54
+    },
+    {
+     "rank": 6,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.0898,
+     "rho": -0.72
+    },
+    {
+     "rank": 7,
+     "feature": "def_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0876,
+     "rho": -0.88
+    },
+    {
+     "rank": 8,
+     "feature": "tmax_hottest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0859,
+     "rho": 0.45
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.085,
+     "rho": -0.79
+    },
+    {
+     "rank": 10,
+     "feature": "era5_soilwater_l2_jjas",
+     "family": "climate",
+     "mean_abs_shap": 0.0846,
+     "rho": 0.47
+    }
+   ],
+   "rice": [
+    {
+     "rank": 1,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1975,
+     "rho": -0.59
+    },
+    {
+     "rank": 2,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1872,
+     "rho": -0.58
+    },
+    {
+     "rank": 3,
+     "feature": "pet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.1698,
+     "rho": -0.66
+    },
+    {
+     "rank": 4,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1441,
+     "rho": -0.57
+    },
+    {
+     "rank": 5,
+     "feature": "phh2o_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1131,
+     "rho": 0.34
+    },
+    {
+     "rank": 6,
+     "feature": "vpd_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1082,
+     "rho": -0.7
+    },
+    {
+     "rank": 7,
+     "feature": "nitrogen_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1047,
+     "rho": 0.79
+    },
+    {
+     "rank": 8,
+     "feature": "chirps_recent_anom_pct",
+     "family": "climate",
+     "mean_abs_shap": 0.0952,
+     "rho": -0.86
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.0871,
+     "rho": -0.53
+    },
+    {
+     "rank": 10,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.069,
+     "rho": -0.63
+    }
+   ],
+   "cass": [
+    {
+     "rank": 1,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.4327,
+     "rho": -0.83
+    },
+    {
+     "rank": 2,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.3402,
+     "rho": -0.89
+    },
+    {
+     "rank": 3,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2598,
+     "rho": -0.67
+    },
+    {
+     "rank": 4,
+     "feature": "pet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.1343,
+     "rho": -0.32
+    },
+    {
+     "rank": 5,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.1292,
+     "rho": 0.87
+    },
+    {
+     "rank": 6,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1251,
+     "rho": 0.55
+    },
+    {
+     "rank": 7,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0921,
+     "rho": -0.66
+    },
+    {
+     "rank": 8,
+     "feature": "nitrogen_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0873,
+     "rho": 0.58
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.0872,
+     "rho": -0.85
+    },
+    {
+     "rank": 10,
+     "feature": "phh2o_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0716,
+     "rho": -0.04
+    }
+   ],
+   "cott": [
+    {
+     "rank": 1,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.5836,
+     "rho": 0.84
+    },
+    {
+     "rank": 2,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.2048,
+     "rho": 0.2
+    },
+    {
+     "rank": 3,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1223,
+     "rho": 0.93
+    },
+    {
+     "rank": 4,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1215,
+     "rho": 0.73
+    },
+    {
+     "rank": 5,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.092,
+     "rho": 0.87
+    },
+    {
+     "rank": 6,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.0755,
+     "rho": 0.57
+    },
+    {
+     "rank": 7,
+     "feature": "pet_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.072,
+     "rho": -0.52
+    },
+    {
+     "rank": 8,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0717,
+     "rho": -0.27
+    },
+    {
+     "rank": 9,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0639,
+     "rho": 0.23
+    },
+    {
+     "rank": 10,
+     "feature": "temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.062,
+     "rho": 0.71
+    }
+   ],
+   "yams": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.4803,
+     "rho": -0.45
+    },
+    {
+     "rank": 2,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2923,
+     "rho": 0.43
+    },
+    {
+     "rank": 3,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.2582,
+     "rho": -0.85
+    },
+    {
+     "rank": 4,
+     "feature": "nitrogen_top",
+     "family": "soil",
+     "mean_abs_shap": 0.2108,
+     "rho": 0.87
+    },
+    {
+     "rank": 5,
+     "feature": "nitrogen_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1565,
+     "rho": 0.95
+    },
+    {
+     "rank": 6,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.152,
+     "rho": -0.29
+    },
+    {
+     "rank": 7,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1313,
+     "rho": 0.54
+    },
+    {
+     "rank": 8,
+     "feature": "aridity_index",
+     "family": "climate",
+     "mean_abs_shap": 0.1177,
+     "rho": 0.28
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_trend_mm_per_yr",
+     "family": "climate",
+     "mean_abs_shap": 0.083,
+     "rho": -0.79
+    },
+    {
+     "rank": 10,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.0818,
+     "rho": 0.3
+    }
+   ],
+   "sesa": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2048,
+     "rho": 0.92
+    },
+    {
+     "rank": 2,
+     "feature": "era5_soilwater_l2_jjas",
+     "family": "climate",
+     "mean_abs_shap": 0.1824,
+     "rho": 0.8
+    },
+    {
+     "rank": 3,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1304,
+     "rho": 0.47
+    },
+    {
+     "rank": 4,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.1277,
+     "rho": 0.84
+    },
+    {
+     "rank": 5,
+     "feature": "clay_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1113,
+     "rho": 0.85
+    },
+    {
+     "rank": 6,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1029,
+     "rho": 0.34
+    },
+    {
+     "rank": 7,
+     "feature": "chirps_recent_anom_pct",
+     "family": "climate",
+     "mean_abs_shap": 0.0984,
+     "rho": 0.93
+    },
+    {
+     "rank": 8,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0938,
+     "rho": -0.12
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_annual_p10",
+     "family": "climate",
+     "mean_abs_shap": 0.0856,
+     "rho": 0.56
+    },
+    {
+     "rank": 10,
+     "feature": "phh2o_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0791,
+     "rho": 0.73
+    }
+   ],
+   "onio": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.5715,
+     "rho": -0.96
+    },
+    {
+     "rank": 2,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.2771,
+     "rho": -0.77
+    },
+    {
+     "rank": 3,
+     "feature": "vpd_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2447,
+     "rho": -0.55
+    },
+    {
+     "rank": 4,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.1556,
+     "rho": -0.71
+    },
+    {
+     "rank": 5,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1348,
+     "rho": -0.86
+    },
+    {
+     "rank": 6,
+     "feature": "nitrogen_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1262,
+     "rho": 0.83
+    },
+    {
+     "rank": 7,
+     "feature": "soc_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1135,
+     "rho": 0.1
+    },
+    {
+     "rank": 8,
+     "feature": "chirps_annual_recent",
+     "family": "climate",
+     "mean_abs_shap": 0.1052,
+     "rho": 0.8
+    },
+    {
+     "rank": 9,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.0974,
+     "rho": -0.7
+    },
+    {
+     "rank": 10,
+     "feature": "phh2o_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0678,
+     "rho": -0.22
+    }
+   ],
+   "soyb": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.6989,
+     "rho": -0.96
+    },
+    {
+     "rank": 2,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.2329,
+     "rho": -0.26
+    },
+    {
+     "rank": 3,
+     "feature": "chirps_annual_cv",
+     "family": "climate",
+     "mean_abs_shap": 0.1712,
+     "rho": -0.95
+    },
+    {
+     "rank": 4,
+     "feature": "cec_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0899,
+     "rho": -0.78
+    },
+    {
+     "rank": 5,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.089,
+     "rho": 0.89
+    },
+    {
+     "rank": 6,
+     "feature": "chirps_recent_anom_pct",
+     "family": "climate",
+     "mean_abs_shap": 0.0842,
+     "rho": -0.86
+    },
+    {
+     "rank": 7,
+     "feature": "cec_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0762,
+     "rho": -0.78
+    },
+    {
+     "rank": 8,
+     "feature": "growing_months",
+     "family": "climate",
+     "mean_abs_shap": 0.0747,
+     "rho": 0.49
+    },
+    {
+     "rank": 9,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0704,
+     "rho": 0.84
+    },
+    {
+     "rank": 10,
+     "feature": "temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0659,
+     "rho": 0.24
+    }
+   ],
+   "toma": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.4918,
+     "rho": -0.97
+    },
+    {
+     "rank": 2,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.229,
+     "rho": -0.77
+    },
+    {
+     "rank": 3,
+     "feature": "vpd_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2112,
+     "rho": -0.46
+    },
+    {
+     "rank": 4,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.1132,
+     "rho": -0.41
+    },
+    {
+     "rank": 5,
+     "feature": "soc_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.098,
+     "rho": -0.8
+    },
+    {
+     "rank": 6,
+     "feature": "chirps_trend_mm_per_yr",
+     "family": "climate",
+     "mean_abs_shap": 0.0905,
+     "rho": -0.82
+    },
+    {
+     "rank": 7,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.0827,
+     "rho": 0.32
+    },
+    {
+     "rank": 8,
+     "feature": "soc_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0767,
+     "rho": 0.39
+    },
+    {
+     "rank": 9,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.0742,
+     "rho": -0.73
+    },
+    {
+     "rank": 10,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0713,
+     "rho": 0.5
+    }
+   ],
+   "bean": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.6127,
+     "rho": 0.92
+    },
+    {
+     "rank": 2,
+     "feature": "cec_top",
+     "family": "soil",
+     "mean_abs_shap": 0.3331,
+     "rho": 0.89
+    },
+    {
+     "rank": 3,
+     "feature": "nitrogen_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1404,
+     "rho": 0.84
+    },
+    {
+     "rank": 4,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1404,
+     "rho": 0.23
+    },
+    {
+     "rank": 5,
+     "feature": "nitrogen_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1223,
+     "rho": 0.92
+    },
+    {
+     "rank": 6,
+     "feature": "cec_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1095,
+     "rho": 0.87
+    },
+    {
+     "rank": 7,
+     "feature": "phh2o_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0816,
+     "rho": 0.87
+    },
+    {
+     "rank": 8,
+     "feature": "tmax_hottest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0772,
+     "rho": 0.78
+    },
+    {
+     "rank": 9,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.077,
+     "rho": 0.38
+    },
+    {
+     "rank": 10,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.0742,
+     "rho": 0.45
+    }
+   ],
+   "swpo": [
+    {
+     "rank": 1,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2065,
+     "rho": 0.49
+    },
+    {
+     "rank": 2,
+     "feature": "chirps_recent_anom_pct",
+     "family": "climate",
+     "mean_abs_shap": 0.1804,
+     "rho": -0.96
+    },
+    {
+     "rank": 3,
+     "feature": "era5_precip_annual",
+     "family": "climate",
+     "mean_abs_shap": 0.1692,
+     "rho": 0.73
+    },
+    {
+     "rank": 4,
+     "feature": "era5_temp_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1538,
+     "rho": 0.85
+    },
+    {
+     "rank": 5,
+     "feature": "soil_moisture_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.1071,
+     "rho": 0.43
+    },
+    {
+     "rank": 6,
+     "feature": "nitrogen_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1023,
+     "rho": 0.78
+    },
+    {
+     "rank": 7,
+     "feature": "silt_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0861,
+     "rho": 0.92
+    },
+    {
+     "rank": 8,
+     "feature": "silt_top",
+     "family": "soil",
+     "mean_abs_shap": 0.0847,
+     "rho": 0.92
+    },
+    {
+     "rank": 9,
+     "feature": "tmin_coldest_month",
+     "family": "climate",
+     "mean_abs_shap": 0.0844,
+     "rho": 0.23
+    },
+    {
+     "rank": 10,
+     "feature": "sand_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.0788,
+     "rho": -0.89
+    }
+   ],
+   "sugc": [
+    {
+     "rank": 1,
+     "feature": "bdod_top",
+     "family": "soil",
+     "mean_abs_shap": 0.4716,
+     "rho": -0.88
+    },
+    {
+     "rank": 2,
+     "feature": "srad_mean",
+     "family": "climate",
+     "mean_abs_shap": 0.2288,
+     "rho": -0.65
+    },
+    {
+     "rank": 3,
+     "feature": "chirps_trend_mm_per_yr",
+     "family": "climate",
+     "mean_abs_shap": 0.1381,
+     "rho": -0.87
+    },
+    {
+     "rank": 4,
+     "feature": "cfvo_top",
+     "family": "soil",
+     "mean_abs_shap": 0.1356,
+     "rho": -0.77
+    },
+    {
+     "rank": 5,
+     "feature": "soc_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1225,
+     "rho": -0.6
+    },
+    {
+     "rank": 6,
+     "feature": "wet_months_50mm",
+     "family": "climate",
+     "mean_abs_shap": 0.1211,
+     "rho": 0.5
+    },
+    {
+     "rank": 7,
+     "feature": "bdod_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1181,
+     "rho": -0.89
+    },
+    {
+     "rank": 8,
+     "feature": "cfvo_sub",
+     "family": "soil",
+     "mean_abs_shap": 0.1035,
+     "rho": -0.26
+    },
+    {
+     "rank": 9,
+     "feature": "sal_max_allyears",
+     "family": "salinity",
+     "mean_abs_shap": 0.0943,
+     "rho": 0.75
+    },
+    {
+     "rank": 10,
+     "feature": "elevation",
+     "family": "terrain",
+     "mean_abs_shap": 0.0942,
+     "rho": -0.84
+    }
+   ]
+  }
+ },
+ "source": "notebooks 07 (mean share), 11 (SHAP, environment-only LightGBM)"
+}

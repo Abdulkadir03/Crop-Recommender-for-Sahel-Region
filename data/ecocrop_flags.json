@@ -1,0 +1,345 @@
+{
+ "threshold": 0.5,
+ "crops": {
+  "sorg": {
+   "name": "Sorghum bicolor",
+   "terms": {
+    "temperature": {
+     "abs_min": 8.0,
+     "abs_max": 40.0
+    },
+    "ph": {
+     "abs_min": 5.0,
+     "abs_max": 8.0
+    },
+    "rainfall": {
+     "abs_min": 300.0,
+     "abs_max": 1170
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "Field data show sorghum above the original 700 mm maximum in Nigeria and Burkina Faso; the maximum is widened to 1,170 mm.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "pmil": {
+   "name": "Pennisetum glaucum",
+   "terms": {
+    "temperature": {
+     "abs_min": 12.0,
+     "abs_max": 40.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 8.3
+    },
+    "rainfall": {
+     "abs_min": 200.0,
+     "abs_max": 1700.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "cowp": {
+   "name": "Vigna unguiculata",
+   "terms": {
+    "temperature": {
+     "abs_min": 15.0,
+     "abs_max": 40.0
+    },
+    "ph": {
+     "abs_min": 4.0,
+     "abs_max": 8.8
+    },
+    "rainfall": {
+     "abs_min": 300.0,
+     "abs_max": 4100.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "grou": {
+   "name": "Arachis hypogaea",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 45.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 8.5
+    },
+    "rainfall": {
+     "abs_min": 400.0,
+     "abs_max": 4000.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "maiz": {
+   "name": "Zea mays",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 47.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 8.5
+    },
+    "rainfall": {
+     "abs_min": 400.0,
+     "abs_max": 1800.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "rice": {
+   "name": "Oryza sativa",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 36.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 9.0
+    },
+    "rainfall": {
+     "abs_min": 1000.0,
+     "abs_max": 4000.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": "unless irrigation or floodplain access is available",
+   "flag_threshold": 0.5,
+   "note": "Rice is grown without irrigation in dry areas (Niger, Burkina Faso). Rainfall below 1,000 mm needs irrigation or floodplain water; the app asks for this.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "cass": {
+   "name": "Manihot esculenta",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 35.0
+    },
+    "ph": {
+     "abs_min": 4.0,
+     "abs_max": 9.0
+    },
+    "rainfall": {
+     "abs_min": 500.0,
+     "abs_max": 5000.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "cott": {
+   "name": "Gossypium hirsutum",
+   "terms": {
+    "temperature": {
+     "abs_min": 15.0,
+     "abs_max": 42.0
+    },
+    "ph": {
+     "abs_min": 5.0,
+     "abs_max": 9.5
+    },
+    "rainfall": {
+     "abs_min": 450.0,
+     "abs_max": 1500.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "yams": {
+   "name": "Dioscorea rotundata",
+   "terms": {
+    "temperature": {
+     "abs_min": 15.0,
+     "abs_max": 38.0
+    },
+    "ph": {
+     "abs_min": 5.8,
+     "abs_max": 8.5
+    },
+    "rainfall": {
+     "abs_min": 800.0,
+     "abs_max": 3000.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "Rainfall minimum of 800 mm rests on SPAM only; no field pixels to validate it.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "sesa": {
+   "name": "Sesamum indicum",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 40.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 8.0
+    },
+    "rainfall": {
+     "abs_min": 300.0,
+     "abs_max": 1500.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "onio": {
+   "name": "Allium cepa",
+   "terms": {
+    "temperature": {
+     "abs_min": 4.0,
+     "abs_max": 30.0
+    },
+    "ph": {
+     "abs_min": 4.3,
+     "abs_max": 8.3
+    }
+   },
+   "rainfall_check": "none",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "Dry-season irrigated crop; rainfall is not checked.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "soyb": {
+   "name": "Glycine max",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 38.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 8.4
+    },
+    "rainfall": {
+     "abs_min": 450.0,
+     "abs_max": 1800.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "toma": {
+   "name": "Lycopersicon esculentum",
+   "terms": {
+    "temperature": {
+     "abs_min": 7.0,
+     "abs_max": 35.0
+    },
+    "ph": {
+     "abs_min": 5.0,
+     "abs_max": 7.5
+    }
+   },
+   "rainfall_check": "none",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "Dry-season irrigated crop; rainfall is not checked.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "bean": {
+   "name": "Phaseolus vulgaris",
+   "terms": {
+    "temperature": {
+     "abs_min": 7.0,
+     "abs_max": 32.0
+    },
+    "ph": {
+     "abs_min": 4.0,
+     "abs_max": 9.0
+    },
+    "rainfall": {
+     "abs_min": 300.0,
+     "abs_max": 4300.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "swpo": {
+   "name": "Ipomoea batatas",
+   "terms": {
+    "temperature": {
+     "abs_min": 10.0,
+     "abs_max": 38.0
+    },
+    "ph": {
+     "abs_min": 4.0,
+     "abs_max": 8.7
+    },
+    "rainfall": {
+     "abs_min": 350.0,
+     "abs_max": 5000.0
+    }
+   },
+   "rainfall_check": "rain_term",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  },
+  "sugc": {
+   "name": "Saccharum officinarum",
+   "terms": {
+    "temperature": {
+     "abs_min": 15.0,
+     "abs_max": 41.0
+    },
+    "ph": {
+     "abs_min": 4.5,
+     "abs_max": 9.0
+    }
+   },
+   "rainfall_check": "none",
+   "rice_water_access": null,
+   "flag_threshold": 0.5,
+   "note": "Irrigation-dependent; rainfall is not checked.",
+   "source": "FAO EcoCrop (via OpenCLIM/ecocrop v1.0); ranges widened only where stated"
+  }
+ }
+}

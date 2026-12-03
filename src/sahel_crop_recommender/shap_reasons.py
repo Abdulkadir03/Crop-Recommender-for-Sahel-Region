@@ -1,7 +1,8 @@
 """SHAP reasons (decision 4): global model associations, identical for every location."""
 from __future__ import annotations
 
-from .config import MAX_FEATS, RHO_MIN, SUPPRESS, WEAK
+from .config import MAX_FEATS, RHO_MIN, SUPPRESS, WEAK, crop_name
+from .explain import general_summary
 
 NOTE = ("Model associations, not causes. These are the features the model relies on most for this crop "
         "across the whole region, not an explanation of this location's score.")
@@ -22,5 +23,7 @@ def shap_reasons(crop: str, shap: dict) -> dict:
         else:
             direction = None             # weak or mixed relation: direction not shown
         feats.append({"feature": r["feature"], "family": r["family"], "direction": direction})
-    return {"families_pct": {k: round(float(v), 1) for k, v in fam}, "features": feats,
+    fam_pct = {k: round(float(v), 1) for k, v in fam}
+    return {"families_pct": fam_pct, "features": feats,
+            "summary": general_summary(crop_name(crop), fam_pct, feats),
             "caveat": WEAK_CAVEAT if crop in WEAK else None, "note": NOTE}
