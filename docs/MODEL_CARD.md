@@ -1,15 +1,25 @@
-# Model card: Sahel Crop Recommender (v0.1)
+# Model card: Sahel Crop Recommender
 
-Last updated: November 2026. Code: MIT. Author: Abdulkadir Omobolarin Yusuf.
+Last updated: December 2026. Code: MIT. Author: Abdulkadir Omobolarin Yusuf.
 
 ## What the models are
 
 - 16 LightGBM regressors, one per crop (sorghum, pearl millet, cowpea, groundnut, maize, rice, cassava, cotton, yams, sesame, onion, soybean, tomato, dry bean, sweet potato, sugarcane).
 - Target: the crop's share of harvested area in a SPAM 2020 v2.2 pixel (about 9 km), from 0 to 1. Cross-entropy objective, 300 trees, 31 leaves, learning rate 0.05, fixed seed.
-- Inputs: 51 environment features (23 climate, 18 soil, 5 terrain, 5 salinity). Sentinel and MODIS features were tested and add nothing.
+- Inputs: 51 environment features (23 climate, 18 soil, 5 terrain, 5 salinity). Sentinel and MODIS features were tested and add nothing (rank correlation +0.002 on average with all 81 features).
 - Training: 21,128 pixels. Evaluation: spatial cross-validation in 100 km blocks, so every score is out of fold.
 - Size: 7.8 MB for all 16 models.
-- Output: a predicted share per crop, used to rank crops. A relative score (predicted share divided by the crop's mean share) is also computed. Which of the two is used for the final ranking is not decided yet.
+- Output: a predicted share per crop.
+
+## How a recommendation is produced
+
+1. **Location to features.** The location is matched to the nearest grid cell, and the model receives the mean of the features over the cell's SPAM pixel, which is how the models were trained.
+2. **Ranking.** Crops are ranked by raw predicted share. A crop is listed only if its share is at least 0.02, and at most five are listed. The rule was fixed after comparing it with a relative score (predicted share divided by the crop's mean share) and was not re-tuned on the field data.
+3. **Also well suited.** A separate line shows up to two rarer crops at two or more times their typical share. It is not validated and does not affect the ranking.
+4. **Warnings.** Checks against FAO EcoCrop limits for temperature, rainfall and soil pH. They are shown apart from the ranking and never change it. Rice has a water-access input: without it, rice below 1,000 mm of rainfall carries an irrigation warning.
+5. **Explanations.** "Why here" uses the exact SHAP contributions of the model at this location, grouped by feature family and described in words relative to an average place in the region. "In general" describes the region-wide behaviour of the crop's model (notebook 11) and is the same for every location.
+6. **Nutrition.** Values per 100 g of the raw or dry product from WAFCT 2019, shown next to the crop. Missing values are shown as "no data", never as zero.
+7. **What-ifs.** A user can override environment features. The five rainfall totals then move together; other correlated features stay fixed.
 
 ## Intended use
 
@@ -20,10 +30,10 @@ Last updated: November 2026. Code: MIT. Author: Abdulkadir Omobolarin Yusuf.
 
 - Farm-level advice, or any decision without local agronomic advice.
 - Predicting yield, profit, or food security.
-- Locations outside the grid: outside the nine countries, under 5% cropland, or aridity index of 0.65 or above (for example the humid south of Nigeria and Cameroon).
+- Locations outside the grid: outside the nine countries, under 5% cropland, or aridity index of 0.65 or above (for example the humid south of Nigeria and Cameroon). The tool warns when the nearest grid cell is more than 10 km away.
 - Crops outside the list of 16: date palm, tree crops, fonio, Bambara groundnut, other vegetables.
 - Planning irrigation. Rice, onion and tomato depend on water access that the models do not see.
-- Future climate. Climate inputs are 1991 to 2020 normals and no climate-change scenario was tested.
+- Future climate or forecasts. Climate inputs are 1991 to 2020 normals and no climate-change scenario was tested. Overrides are what-ifs, not projections.
 - Ranking crops by nutrition. Nutrition values are shown next to a recommendation and never change the ranking.
 
 ## Training and evaluation data
@@ -42,6 +52,18 @@ Last updated: November 2026. Code: MIT. Author: Abdulkadir Omobolarin Yusuf.
 | CropHarvest top-5 hit rate (chance 0.31) | 0.765 | 0.765 | 0.799 |
 
 The two model families cannot be told apart on field data. In Burkina Faso, Mali and Senegal neither beats the country mean, because country-level patterns are already built into SPAM.
+
+**Ranking rule: raw share against relative score (LightGBM).**
+
+| Measure | Raw share (used) | Relative score |
+|---|---|---|
+| Nigeria survey, within-pixel presence AUC | 0.862 | 0.519 (interval below zero) |
+| CropHarvest top-5 hit rate, less common crops | 0.195 | 0.437 |
+| CropHarvest top-5 hit rate, five most common crops | 0.951 | 0.737 |
+
+The raw share was chosen because the relative score lowered survey AUC at every step. The relative score is used only for the unvalidated "also well suited" line.
+
+**In-grid behaviour.** Models fitted on all pixels partly reproduce SPAM inside the grid. At Bobo-Dioulasso, SPAM gives sesame a share of 1.0, the out-of-fold prediction is 0.05 and the shipped model gives 0.41. For this reason every in-grid recommendation carries a caveat, and all performance figures here refer to out-of-fold predictions.
 
 ## Reliability per crop
 
@@ -66,21 +88,24 @@ SPAM columns are LightGBM, environment only. "Skill" means the bootstrap interva
 | Sweet potato | 0.67 | 0.29 | Too few sites to evaluate | Low |
 | Sugarcane | 0.29 | 0.02 | Too few sites to evaluate | Low |
 
-Treat "Low" crops as indicative only. Their explanations are especially weak.
+Treat "Low" crops as indicative only. Their explanations are especially weak, and the tool adds a caution to the explanations for sugarcane, yams, sweet potato and rice.
 
 ## Known limitations
 
-- Rare crops (soybean, tomato, sweet potato, sugarcane) have tiny shares everywhere, so raw predicted shares almost never put them in the top 5. The relative score helps them but lowers hit rates for the five most common crops (CropHarvest 0.95 to 0.74).
-- EcoCrop limits reduced agreement with SPAM and survey AUC when used as a score, so they are used only as feasibility flags, not as a ranking term.
+- Rare crops (soybean, tomato, sweet potato, sugarcane) have tiny shares everywhere, so raw predicted shares almost never put them in the top 5, and some fall below the 0.02 listing threshold. The relative score helps them on CropHarvest but lowered survey AUC, so it is used only for the unvalidated "also well suited" line.
+- EcoCrop limits reduced agreement with SPAM and survey AUC when used as a score, so they are used only as feasibility flags, not as a ranking term. The limits are global expert priors and several are too narrow for the Sahel (the sorghum rainfall maximum was widened to 1,170 mm; the rice rainfall minimum is handled through the water-access input).
 - Validation is uneven: no field data for Chad, Cameroon, Mauritania or Gambia.
-- Explanations (SHAP) describe the model, not agronomic causes. Solar radiation is the top feature for 10 crops, but its direction flips between crops, which shows it acts as a north-south gradient. Bulk density and elevation probably act as geographic proxies in the same way.
+- Explanations describe the model, not agronomic causes. The per-location explanation uses LightGBM's exact SHAP contributions, which are on a log-odds scale, so it describes effects in words (strongly, moderately, slightly) and not in numbers. Solar radiation is the top feature for 10 crops, but its direction flips between crops, which shows it acts as a north-south gradient. Bulk density and elevation probably act as geographic proxies in the same way. The tool adds a note whenever sunshine or elevation is named.
 - Correlated features (35 pairs with |r| above 0.95) share SHAP credit, so family-level shares are more reliable than single features.
+- The "In general" explanation is the same for every location and is not an explanation of one location's score.
+- What-if overrides move only the rainfall totals together. Other correlated features stay fixed, so the model sees feature combinations it was never trained on.
 - About 0.26% of grid cells have no SPAM label.
 
 ## Ethical considerations
 
-A ranking presented as advice could steer farmers wrongly, especially for the Low-confidence crops or for rice without water access. Because labels reflect current practice, the models may reinforce what is already grown and not reveal better options. Use with local expertise.
+A ranking presented as advice could steer farmers wrongly, especially for the Low-confidence crops or for rice without water access. Because labels reflect current practice, the models may reinforce what is already grown and not reveal better options. Plain-English explanations can read as more certain than they are, which is why every explanation is labelled as a model association and why in-grid results carry a caveat. Use with local expertise.
 
 ## Licences and citation
 
-Code is MIT. Models and figures derive from SPAM and CropHarvest (CC BY-SA 4.0) and are released under CC BY-SA 4.0. Nutrition data (WAFCT, CC BY-NC-SA 3.0 IGO) are kept separate. Sources and citations: [data_sources.md](data_sources.md).
+Code is MIT. Models, `reference.json` and figures derive from SPAM and CropHarvest (CC BY-SA 4.0) and are released under CC BY-SA 4.0. `data/states.geojson` derives from FAO GAUL and stays under CC BY-NC-SA 4.0. Nutrition data (WAFCT, CC BY-NC-SA 3.0 IGO) and `knowledge.db` are kept separate and not redistributed. Sources, derived files and citations: [data_sources.md](data_sources.md).
+
