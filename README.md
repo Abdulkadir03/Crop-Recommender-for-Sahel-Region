@@ -185,6 +185,7 @@ Tests: `pytest` runs without any Drive data, using small fixtures and fake model
 
 ```
 crop-recommender-sahel/
+├── .github/workflows
 ├── data/        small reference files: states.geojson, training_config.json, ecocrop_flags.json, reference.json
 ├── docs/        data sources and licences, schema.sql, model card, figures
 ├── models/      Release downloads (grid_lookup.parquet, lgb_env_models/, optional knowledge.db); not tracked by Git
