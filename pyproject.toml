@@ -11,9 +11,11 @@ dependencies = ["numpy", "pandas", "pyarrow", "lightgbm"]
 
 [project.optional-dependencies]
 test = ["pytest"]
+db = ["openpyxl"]
 
 [project.scripts]
 sahel-recommend = "sahel_crop_recommender.cli:main"
+sahel-build-db = "sahel_crop_recommender.knowledge_db:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
