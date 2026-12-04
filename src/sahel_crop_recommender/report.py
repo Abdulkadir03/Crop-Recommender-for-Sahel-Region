@@ -5,6 +5,8 @@ from .glossary import format_legend
 
 
 def _nutrition_line(n: dict) -> str:
+    if n["status"] == "knowledge database not available":
+        return "Nutrition: not shown (knowledge.db not found in models/; see 'Using it' in the README)"
     if n["status"] != "ok":
         return f"Nutrition: {n['status']}"
     bits = [f"{k} {v['value']:g} {v['unit']}" if v else f"{k}: no data" for k, v in n["nutrients"].items()]

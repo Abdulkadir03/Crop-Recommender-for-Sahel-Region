@@ -30,7 +30,12 @@ SOIL = {"phh2o": "pH", "soc": "organic carbon", "clay": "clay content", "sand": 
         "bdod": "bulk density", "cfvo": "coarse fragments"}
 UNITS = {"chirps_annual_mean": " mm", "chirps_annual_p10": " mm", "chirps_jjas_mean": " mm",
          "chirps_annual_recent": " mm", "era5_precip_annual": " mm", "temp_mean": " °C",
-         "tmax_hottest_month": " °C", "tmin_coldest_month": " °C", "elevation": " m", "slope_deg": "°"}
+         "era5_temp_mean": " °C", "tmax_hottest_month": " °C", "tmin_coldest_month": " °C",
+         "elevation": " m", "elevation_std": " m", "slope_deg": "°", "pet_annual": " mm", "def_annual": " mm",
+         "aet_annual": " mm", "soil_moisture_mean": " mm", "vpd_mean": " kPa", "srad_mean": " W/m²",
+         "growing_months": " months", "wet_months_50mm": " months"}
+SOIL_UNITS = {"soc": " g/kg", "clay": " %", "sand": " %", "silt": " %", "cec": " cmol/kg",
+              "nitrogen": " g/kg", "bdod": " kg/dm³", "cfvo": " %"}   # after the conversions in notebook 03
 FAMILY_NAME = {"climate": "climate", "soil": "soil", "terrain": "terrain", "salinity": "soil salinity",
                "other": "other factors"}
 PROXY = {"srad_mean", "elevation"}
@@ -49,10 +54,26 @@ def feature_label(f: str) -> str:
     return f.replace("_", " ")
 
 
+def unit_of(f: str) -> str:
+    if f in UNITS:
+        return UNITS[f]
+    m = re.match(r"^(.+)_(top|sub)$", f)
+    return SOIL_UNITS.get(m.group(1), "") if m else ""
+
+
+def _fmt(v: float) -> str:
+    a = abs(v)
+    if a >= 100:
+        return f"{v:.0f}"
+    if a >= 10:
+        return f"{v:.1f}".rstrip("0").rstrip(".")
+    return f"{v:.3g}"
+
+
 def _with_value(f: str, value) -> str:
     if value is None or (isinstance(value, float) and np.isnan(value)):
         return feature_label(f)
-    return f"{feature_label(f)} ({value:.3g}{UNITS.get(f, '')})"
+    return f"{feature_label(f)} ({_fmt(float(value))}{unit_of(f)})"
 
 
 def _strength(frac: float) -> str:

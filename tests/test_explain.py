@@ -52,3 +52,13 @@ def test_possessive_and_plural_verb():
     e = local_explanation("Yams", FEATS, row(0.7, 0.0, 0.0, 0.0, 0.15, 0.0), ENVL, FAM)
     assert "Yams' predicted share" in e["summary"]
     assert "climate strongly and terrain moderately raise it" in e["summary"]
+
+
+def test_numbers_have_units_and_no_scientific_notation():
+    from sahel_crop_recommender.explain import _with_value
+    assert _with_value("chirps_annual_recent", 1880.4) == "recent annual rainfall (1880 mm)"
+    assert _with_value("srad_mean", 238.2) == "sunshine (solar radiation) (238 W/m²)"
+    assert _with_value("era5_temp_mean", 27.64) == "mean temperature (reanalysis) (27.6 °C)"
+    assert _with_value("cec_top", 8.151) == "topsoil nutrient-holding capacity (8.15 cmol/kg)"
+    assert _with_value("phh2o_top", 6.59) == "topsoil pH (6.59)"
+    assert "e+" not in _with_value("chirps_annual_mean", 123456.0)

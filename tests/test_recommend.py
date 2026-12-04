@@ -101,3 +101,9 @@ def test_text_output_has_names_explanations_and_legend(recommender):
     assert "1. Sorghum (sorg), predicted share" in t and "Why here:" in t and "In general:" in t
     assert "How to read this:" in t and "Predicted share:" in t
     assert "How to read this:" not in format_text(recommender.recommend(location=MARADI), legend=False)
+
+
+def test_missing_database_message_is_helpful(recommender):
+    from sahel_crop_recommender.report import format_text
+    t = format_text(recommender.recommend(location=MARADI), legend=False)
+    assert "Nutrition: not shown (knowledge.db not found in models/" in t
