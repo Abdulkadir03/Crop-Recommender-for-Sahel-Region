@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sahel-crop-recommender"
-version = "0.1.0"
+version = "0.1.1"
 description = "Crop suitability ranking for dryland farming areas of the Sahel"
 requires-python = ">=3.10"
 dependencies = ["numpy", "pandas", "pyarrow", "lightgbm"]
